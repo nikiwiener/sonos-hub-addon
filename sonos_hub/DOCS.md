@@ -9,7 +9,10 @@ Music Assistant (Sendspin) in das Hub-Protokoll. Plan: `docs/PLAN-sendspin.md`, 
   kennt (Phase 1).
 - Testhub zu Hause: `mqtt_prefix: sonos-hub-test` und `advertise: false`, damit er dem Haupt-Hub nicht in die
   Quere kommt.
-- Daten liegen im Add-on unter `/data/hub` und sind Teil der HA-Sicherung.
+- Daten liegen im Add-on unter `/data/hub` und sind Teil der HA-Sicherung (ohne den Cover-Zwischenspeicher).
+- `alert_url` (z. B. `https://ntfy.sh/<Thema>`): Meldung, wenn Music Assistant, ein Lautsprecher oder ein Panel länger als
+  5 Minuten weg ist, die Spotify-Anmeldung abläuft oder ein Wecker scheitert.
+- Welcher Stand läuft, steht in `/health` unter `build`.
 - Spotify: Suche und Stöbern laufen standardmäßig über eine eigene Spotify-App des Hubs (Option
   `spotify_client_id`, Anmeldung in der Verwaltung unter „Spotify“; dort steht auch die Redirect-URI für das
   Spotify-Dashboard). Spotify erlaubt `http://` nur für `127.0.0.1`: Ohne weiteres Zutun ist das
